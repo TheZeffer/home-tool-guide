@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Home Tool Guide - professional-grade DIY calculators, tool lists, and technical guides for home projects." />
+  <title>The Home Tool Guide | DIY Tool Calculator + Guides</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Google AdSense Placeholder -->
+  <!--
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX"
+    crossorigin="anonymous"></script>
+  -->
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="bg-white text-gray-900">
+  <!-- Nav -->
+  <header class="bg-white border-b border-gray-200 fixed top-0 w-full z-50">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3">
+        <div class="bg-agp-red p-1">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+          </svg>
+        </div>
+        <span class="text-2xl font-black tracking-tighter text-gray-900">
+          HOME<span class="text-agp-red">TOOL</span>GUIDE
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-8">
+        <a href="#calculator" class="nav-link text-sm font-bold uppercase text-gray-800">Calculator</a>
+        <a href="guides.html" class="nav-link text-sm font-bold uppercase text-gray-800">Guides</a>
+        <a href="#hardware" class="nav-link text-sm font-bold uppercase text-gray-800">Hardware</a>
+        <a href="#footer" class="nav-link text-sm font-bold uppercase text-gray-800">Legal</a>
+      </nav>
+
+      <button id="mobileMenuBtn" class="lg:hidden text-gray-900">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-100 bg-white">
+      <div class="container mx-auto px-6 py-4 space-y-3">
+        <a href="#calculator" class="block text-sm font-bold uppercase text-gray-800">Calculator</a>
+        <a href="guides.html" class="block text-sm font-bold uppercase text-gray-800">Guides</a>
+        <a href="#hardware" class="block text-sm font-bold uppercase text-gray-800">Hardware</a>
+        <a href="#footer" class="block text-sm font-bold uppercase text-gray-800">Legal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-section min-h-screen flex items-center pt-24">
+    <div class="container mx-auto px-6 text-white">
+      <div class="max-w-3xl">
+        <p class="text-agp-red font-bold uppercase tracking-widest mb-4">Professional grade solutions</p>
+        <h1 class="text-5xl md:text-7xl font-black uppercase leading-tight mb-6">
+          Precision Tools for <br> Serious DIYers
+        </h1>
+        <p class="text-lg md:text-xl text-gray-200 mb-10 leading-relaxed">
+          Technical calculators, construction-standard estimates, and no-fluff hardware recommendations for real residential projects.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#calculator" class="btn-agp px-10 py-4 inline-block">Launch Calculator</a>
+          <a href="guides.html" class="border-2 border-white px-10 py-4 uppercase font-bold hover:bg-white hover:text-black transition inline-block">
+            View Guides
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator" class="py-24 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div>
+          <h2 class="section-header text-3xl font-black mb-8">DIY TOOL LIST CALCULATOR</h2>
+          <p class="text-gray-600 mb-8 text-lg">
+            Enter a few project inputs. We'll calculate standard material quantities (with waste factors),
+            then output a tool/hardware kit that matches the job and your experience level.
+          </p>
+
+          <img src="assets/img/calculator.jpg" alt="Tools laid out for a project" class="rounded shadow-2xl mb-8">
+
+          <div class="bg-gray-50 border border-gray-200 p-6">
+            <p class="text-sm text-gray-700">
+              <span class="font-bold uppercase tracking-widest text-xs text-gray-500">Standard assumptions:</span><br>
+              Paint coverage: 350 sq ft/gal/coat • Flooring waste: 10% • Drywall sheet: 4×8 = 32 sq ft •
+              Decking waste: 15% • Fasteners/corner details vary by layout.
+            </p>
+          </div>
+        </div>
+
+        <div class="calculator-container p-10 shadow-2xl">
+          <form id="diyForm" class="space-y-6">
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Project Category</label>
+              <select id="projectType" class="calculator-input w-full px-4 py-3">
+                <option value="">Select…</option>
+                <option value="flooring">Flooring Installation</option>
+                <option value="painting">Interior Painting</option>
+                <option value="trim">Trim & Molding</option>
+                <option value="drywall">Drywall Installation</option>
+                <option value="decking">Deck Building</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Length (ft)</label>
+                <input type="number" min="1" max="200" value="12" id="lengthFt" class="calculator-input w-full px-4 py-3">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Width (ft)</label>
+                <input type="number" min="1" max="200" value="10" id="widthFt" class="calculator-input w-full px-4 py-3">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-gray-400 mb-2">
+                Wall Height: <span id="heightLabel" class="text-agp-red">8</span> ft
+              </label>
+              <input type="range" id="heightFt" min="7" max="12" value="8" step="0.5" class="w-full">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Experience</label>
+                <select id="experience" class="calculator-input w-full px-4 py-3">
+                  <option value="beginner">Standard DIY</option>
+                  <option value="intermediate">Experienced</option>
+                  <option value="advanced">Pro / Contractor</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-gray-400 mb-2">Budget</label>
+                <select id="budget" class="calculator-input w-full px-4 py-3">
+                  <option value="budget">$ (Budget)</option>
+                  <option value="mid">$$ (Mid)</option>
+                  <option value="premium">$$$ (Premium)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-agp w-full py-4">Generate Result Card</button>
+          </form>
+
+          <div id="results" class="hidden mt-10">
+            <div class="result-card p-8">
+              <h3 class="text-xl font-black uppercase mb-4 border-b-2 border-agp-red pb-2">Result Card</h3>
+              <div id="resultBody" class="text-sm space-y-4"></div>
+
+              <div class="mt-6">
+                <h4 class="font-bold uppercase text-xs text-gray-500 mb-3">Recommended hardware</h4>
+                <div id="hardwareList" class="grid grid-cols-1 gap-2"></div>
+              </div>
+
+              <a href="[AFFILIATE-LINK]" target="_blank" class="btn-agp inline-block w-full text-center py-3 mt-6">
+                Buy Recommended Hardware
+              </a>
+
+              <p class="mt-4 text-xs text-gray-500">
+                Affiliate note: Links may earn a commission at no cost to you. Always verify local code requirements.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware teaser -->
+  <section id="hardware" class="py-24 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="section-header text-3xl font-black mb-12">HARDWARE BASICS</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="tool-card bg-white overflow-hidden">
+          <img src="assets/img/guide-renovation.jpg" alt="Renovation" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="font-black uppercase mb-2">Project Planning</h3>
+            <p class="text-sm text-gray-600 mb-4">Build a scope, materials list, and schedule like a contractor.</p>
+            <a class="text-agp-red font-bold text-xs uppercase hover:underline" href="guides.html#guide-start">Read →</a>
+          </div>
+        </div>
+
+        <div class="tool-card bg-white overflow-hidden">
+          <img src="assets/img/guide-trim.jpg" alt="Trim" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="font-black uppercase mb-2">Finish Work</h3>
+            <p class="text-sm text-gray-600 mb-4">Tight joints, clean lines, pro-level caulk and fill.</p>
+            <a class="text-agp-red font-bold text-xs uppercase hover:underline" href="guides.html#guide-trim">Read →</a>
+          </div>
+        </div>
+
+        <div class="tool-card bg-white overflow-hidden">
+          <img src="assets/img/guide-safety.jpg" alt="Safety" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="font-black uppercase mb-2">Safety & Code</h3>
+            <p class="text-sm text-gray-600 mb-4">Permits, GFCI/AFCI basics, structural red flags.</p>
+            <a class="text-agp-red font-bold text-xs uppercase hover:underline" href="guides.html#guide-safety">Read →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-black text-white py-20">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-12 border-b border-gray-800 pb-12">
+        <div class="col-span-2">
+          <span class="text-2xl font-black tracking-tighter mb-6 block">
+            HOME<span class="text-agp-red">TOOL</span>GUIDE
+          </span>
+          <p class="text-gray-500 max-w-sm">
+            Industrial-grade DIY guidance and calculators for common residential projects.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold uppercase text-xs tracking-widest mb-6">Navigation</h4>
+          <ul class="space-y-4 text-sm text-gray-400">
+            <li><a href="#calculator" class="hover:text-agp-red">Calculator</a></li>
+            <li><a href="guides.html" class="hover:text-agp-red">Guides</a></li>
+            <li><a href="#hardware" class="hover:text-agp-red">Hardware</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold uppercase text-xs tracking-widest mb-6">Legal</h4>
+          <ul class="space-y-4 text-sm text-gray-400">
+            <li><a href="#" data-modal="privacyModal" class="hover:text-agp-red">Privacy Policy</a></li>
+            <li><a href="#" data-modal="termsModal" class="hover:text-agp-red">Terms of Service</a></li>
+            <li><a href="#" data-modal="affiliateModal" class="hover:text-agp-red">Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-12 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+        <p>&copy; <span id="year"></span> HOME TOOL GUIDE. All rights reserved.</p>
+        <p class="mt-4 md:mt-0 uppercase tracking-widest">Engineered for DIY</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="privacyModal" class="modal hidden">
+    <div class="modal-inner">
+      <h2 class="text-2xl font-black uppercase mb-4">Privacy Policy</h2>
+      <p class="text-sm text-gray-700 mb-4"><strong>Last Updated:</strong> February 2026</p>
+      <p class="text-sm text-gray-700 mb-4">This is a placeholder privacy policy. Replace with your actual privacy policy that complies with GDPR, CCPA, and other applicable regulations.</p>
+      <button class="btn-agp px-6 py-2" data-close>Close</button>
+    </div>
+  </div>
+
+  <div id="termsModal" class="modal hidden">
+    <div class="modal-inner">
+      <h2 class="text-2xl font-black uppercase mb-4">Terms of Service</h2>
+      <p class="text-sm text-gray-700 mb-4"><strong>Last Updated:</strong> February 2026</p>
+      <p class="text-sm text-gray-700 mb-4">This is a placeholder terms of service. Replace with your actual terms that outline user responsibilities, disclaimers, and limitations of liability.</p>
+      <button class="btn-agp px-6 py-2" data-close>Close</button>
+    </div>
+  </div>
+
+  <div id="affiliateModal" class="modal hidden">
+    <div class="modal-inner">
+      <h2 class="text-2xl font-black uppercase mb-4">Affiliate Disclosure</h2>
+      <p class="text-sm text-gray-700 mb-4"><strong>Last Updated:</strong> February 2026</p>
+      <p class="text-sm text-gray-700 mb-4">
+        The Home Tool Guide participates in the Amazon Associates program and other affiliate programs. 
+        When you click on links marked as <code>[AFFILIATE-LINK]</code> and make a purchase, we may earn a commission at no additional cost to you.
+      </p>
+      <button class="btn-agp px-6 py-2" data-close>Close</button>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

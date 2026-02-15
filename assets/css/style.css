@@ -1,0 +1,116 @@
+:root{
+  --agp-red:#e30613;
+  --agp-dark:#0b0b0b;
+  --agp-gray:#f4f4f4;
+  --agp-border:#dedede;
+}
+
+.text-agp-red{ color: var(--agp-red); }
+.bg-agp-red{ background: var(--agp-red); }
+.border-agp-red{ border-color: var(--agp-red); }
+
+body{
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+/* AGP-ish nav underline */
+.nav-link{ position:relative; transition:color .25s ease; }
+.nav-link::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-6px;
+  width:0; height:2px;
+  background: var(--agp-red);
+  transition: width .25s ease;
+}
+.nav-link:hover::after{ width:100%; }
+
+.btn-agp{
+  background: var(--agp-red);
+  border: 2px solid var(--agp-red);
+  color:#fff;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  transition: all .2s ease;
+}
+.btn-agp:hover{
+  background: transparent;
+  color: var(--agp-red);
+}
+
+.hero-section{
+  background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.72)),
+    url("../img/hero.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+.section-header{
+  border-left: 6px solid var(--agp-red);
+  padding-left: 1rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+/* Cards */
+.tool-card{
+  transition: all .2s ease;
+}
+.tool-card:hover{
+  box-shadow: 0 10px 22px rgba(0,0,0,.06);
+}
+
+/* Calculator theme */
+.calculator-container{
+  background: #111;
+  color:#fff;
+}
+.calculator-input{
+  background:#1b1b1b;
+  border:1px solid #444;
+  color:#fff;
+}
+.calculator-input:focus{
+  outline:none;
+  border-color: var(--agp-red);
+}
+
+/* Results */
+.result-card{
+  background: var(--agp-gray);
+  color:#111;
+  border-top: 4px solid var(--agp-red);
+}
+
+/* Range */
+input[type="range"]{
+  width:100%;
+  accent-color: var(--agp-red);
+}
+
+/* Modals */
+.modal{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 2rem 1rem;
+  z-index: 60;
+}
+.modal-inner{
+  width:min(900px, 100%);
+  background:#fff;
+  padding: 2rem;
+  border-top: 6px solid var(--agp-red);
+}
+.hidden{ display:none; }
+
+/* Guides */
+.guide-article{
+  padding: 2.5rem 0;
+  border-bottom: 1px solid #eee;
+}
